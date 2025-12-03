@@ -74,14 +74,14 @@ const Index = () => {
                 <p className="text-xs text-muted-foreground mb-3">
                   Building modern web & mobile apps
                 </p>
-                <div className="flex gap-2 mb-3">
+                {/* <div className="flex gap-2 mb-3">
                   <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-[10px] h-7 px-3">
                     <a href="mailto:hello@dev.com">Hire Me</a>
                   </Button>
                   <Button size="sm" variant="outline" className="text-[10px] h-7 px-3">
                     <a href="#projects">Projects</a>
                   </Button>
-                </div>
+                </div> */}
                 <div className="flex gap-4 pt-2 border-t border-border/50">
                   <div><span className="text-sm font-bold text-primary">5+</span><span className="text-[9px] text-muted-foreground ml-1">Yrs</span></div>
                   <div><span className="text-sm font-bold text-primary">50+</span><span className="text-[9px] text-muted-foreground ml-1">Projects</span></div>
@@ -121,7 +121,7 @@ const Index = () => {
             </div>
 
             {/* Contact Panel */}
-            <div className="rounded-xl card-gradient border border-border overflow-hidden mt-auto flex-shrink-0">
+            {/* <div className="rounded-xl card-gradient border border-border overflow-hidden mt-auto flex-shrink-0">
               <button 
                 onClick={() => setShowContact(!showContact)}
                 className="w-full flex items-center justify-between p-3 hover:bg-secondary/30 transition-colors"
@@ -153,7 +153,7 @@ const Index = () => {
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Right Column - Projects */}

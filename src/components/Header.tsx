@@ -22,7 +22,7 @@ export const Header = () => {
       <div className="container h-full flex items-center justify-between px-6">
         {/* Logo */}
         <a href="#" className="flex items-center gap-2 group">
-          <span className="text-xl font-mono font-bold text-gradient">&lt;Dev /&gt;</span>
+          <span className="text-xl font-mono font-bold text-gradient">&lt;Muhammad Irfan Haider/&gt;</span>
         </a>
 
         {/* Desktop Navigation */}
