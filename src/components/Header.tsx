@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -34,7 +35,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        {/* Social Links - Desktop */}
+        {/* Social Links & Theme Toggle - Desktop */}
         <div className="hidden md:flex items-center gap-3">
           {socialLinks.map((link) => (
             <a
@@ -48,6 +49,7 @@ export const Header = () => {
               <link.icon className="w-5 h-5" />
             </a>
           ))}
+          <ThemeToggle />
         </div>
 
         {/* Mobile Menu Button */}
