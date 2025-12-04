@@ -138,9 +138,9 @@ const Index = () => {
                 </div>
 
                 {/* Skills Section */}
-                <div className="rounded-xl card-gradient border border-border overflow-hidden hover:border-primary/30 transition-all">
-                  <div className="p-3 border-b border-border/50">
-                    <span className="text-xs font-semibold">Tech Stack</span>
+                <div className="rounded-xl card-gradient border border-primary/20 overflow-hidden hover:border-primary/40 transition-all">
+                  <div className="p-3 border-b border-primary/20">
+                    <span className="text-xs font-semibold text-primary">Tech Stack</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 p-3">
                     {skills.map((skill, idx) => (
@@ -161,14 +161,14 @@ const Index = () => {
                 </div>
 
                 {/* Contact Links */}
-                <div className="rounded-xl card-gradient border border-border p-3 mt-auto hover:border-primary/30 transition-all">
-                  <p className="text-[10px] text-muted-foreground mb-2">Let's Connect</p>
+                <div className="rounded-xl card-gradient border border-primary/20 p-3 mt-auto hover:border-primary/40 transition-all">
+                  <p className="text-[10px] text-primary font-medium mb-2">Let's Connect</p>
                   <div className="flex gap-2">
-                    <a href="https://github.com" className="flex-1 p-2 rounded-lg bg-secondary/50 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center group">
-                      <Github className="w-4 h-4 group-hover:text-primary transition-colors" />
+                    <a href="https://github.com" className="flex-1 p-2 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center group">
+                      <Github className="w-4 h-4 text-primary" />
                     </a>
-                    <a href="https://linkedin.com" className="flex-1 p-2 rounded-lg bg-secondary/50 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center group">
-                      <Linkedin className="w-4 h-4 group-hover:text-primary transition-colors" />
+                    <a href="https://linkedin.com" className="flex-1 p-2 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center group">
+                      <Linkedin className="w-4 h-4 text-primary" />
                     </a>
                     <a href="mailto:hello@dev.com" className="flex-1 p-2 rounded-lg bg-primary text-primary-foreground hover:scale-105 transition-all flex items-center justify-center">
                       <Mail className="w-4 h-4" />
@@ -189,23 +189,23 @@ const Index = () => {
                   : 'ml-[21rem]'
             }`}
           >
-            <div className="rounded-xl card-gradient border border-border flex flex-col h-full overflow-hidden hover:border-primary/30 transition-all">
-              <div className="flex items-center justify-between p-3 border-b border-border/50">
+            <div className="rounded-xl card-gradient border border-primary/20 flex flex-col h-full overflow-hidden hover:border-primary/40 transition-all">
+              <div className="flex items-center justify-between p-3 border-b border-primary/20">
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold">Projects</span>
-                  <span className="text-[10px] font-mono text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
+                  <span className="text-sm font-semibold text-primary">Projects</span>
+                  <span className="text-[10px] font-mono text-primary-foreground bg-primary px-2.5 py-1 rounded-full">
                     {projects.length}
                   </span>
                 </div>
                 <button
                   onClick={() => setProjectsFullscreen(!projectsFullscreen)}
-                  className="p-2 rounded-lg hover:bg-secondary/50 transition-colors group"
+                  className="p-2 rounded-lg bg-primary/10 hover:bg-primary/20 transition-colors group"
                   title={projectsFullscreen ? "Exit fullscreen" : "Fullscreen"}
                 >
                   {projectsFullscreen ? (
-                    <Minimize2 className="w-4 h-4 group-hover:text-primary transition-colors" />
+                    <Minimize2 className="w-4 h-4 text-primary" />
                   ) : (
-                    <Maximize2 className="w-4 h-4 group-hover:text-primary transition-colors" />
+                    <Maximize2 className="w-4 h-4 text-primary" />
                   )}
                 </button>
               </div>
