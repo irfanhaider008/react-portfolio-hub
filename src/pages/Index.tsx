@@ -3,37 +3,37 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Github, Linkedin, Mail, ExternalLink, Layers, Smartphone, Server, Database, Sparkles, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import projectEcommerce from "@/assets/project-ecommerce.jpg";
-import projectFitness from "@/assets/project-fitness.jpg";
-import projectChat from "@/assets/project-chat.jpg";
-import projectTask from "@/assets/project-task.jpg";
-import projectAnalytics from "@/assets/project-analytics.jpg";
-import projectFood from "@/assets/project-food.jpg";
-import projectCrypto from "@/assets/project-crypto.jpg";
-import projectLearning from "@/assets/project-learning.jpg";
-import projectWeather from "@/assets/project-weather.jpg";
+import projectFitness from "@/assets/Healthline.jpg";
+import projectChat from "@/assets/innovacare.jpg";
+import projectTask from "@/assets/Profiix.png";
+import projectAnalytics from "@/assets/My indici 2.0.jpg";
+import projectFood from "@/assets/Feedme.jpg";
+import projectCrypto from "@/assets/Ufoneparts.png";
+import projectLearning from "@/assets/Iwantcustom.png";
+import projectWeather from "@/assets/ocanalytica.png";
 import projectMusic from "@/assets/project-music.jpg";
 import projectHealth from "@/assets/project-health.jpg";
 import projectTravel from "@/assets/project-travel.jpg";
-import projectRealestate from "@/assets/project-realestate.jpg";
+import projectRealestate from "@/assets/transcript.jpg";
 import projectVideo from "@/assets/project-video.jpg";
-import projectNft from "@/assets/project-nft.jpg";
+import projectNft from "@/assets/edu.jpg";
 
 const projects = [
-  { title: "E-Commerce Platform", tech: ["Next.js", "Supabase"], image: projectEcommerce, github: "#", live: "#" },
-  { title: "Fitness Tracker", tech: ["React Native", "Firebase"], image: projectFitness, github: "#", live: "#" },
-  { title: "Chat Application", tech: ["React", "Socket.io"], image: projectChat, github: "#", live: "#" },
-  { title: "Task Manager", tech: ["React", "Node.js"], image: projectTask, github: "#", live: "#" },
-  { title: "Analytics Dashboard", tech: ["Next.js", "D3.js"], image: projectAnalytics, github: "#", live: "#" },
-  { title: "Food Delivery App", tech: ["React Native", "MongoDB"], image: projectFood, github: "#", live: "#" },
-  { title: "Crypto Trading", tech: ["React", "Web3"], image: projectCrypto, github: "#", live: "#" },
-  { title: "Learning Platform", tech: ["Next.js", "Supabase"], image: projectLearning, github: "#", live: "#" },
-  { title: "Weather App", tech: ["React Native", "API"], image: projectWeather, github: "#", live: "#" },
-  { title: "Music Streaming", tech: ["React", "Node.js"], image: projectMusic, github: "#", live: "#" },
-  { title: "Healthcare App", tech: ["React Native", "Firebase"], image: projectHealth, github: "#", live: "#" },
-  { title: "Travel Booking", tech: ["Next.js", "Stripe"], image: projectTravel, github: "#", live: "#" },
-  { title: "Real Estate", tech: ["React", "MongoDB"], image: projectRealestate, github: "#", live: "#" },
-  { title: "Video Conference", tech: ["React", "WebRTC"], image: projectVideo, github: "#", live: "#" },
-  { title: "NFT Marketplace", tech: ["Next.js", "Web3"], image: projectNft, github: "#", live: "#" },
+  { title: "My indici Portal", tech: ["Next.js", "Supabase"], image: projectEcommerce, github: "#", live: "#" },
+  { title: "Healthline NZ", tech: ["React Native", "Firebase"], image: projectFitness, github: "#", live: "#" },
+  { title: "Innovacare", tech: ["React", "Socket.io"], image: projectChat, github: "#", live: "#" },
+  { title: "Profiix Southchase", tech: ["React", "Node.js"], image: projectTask, github: "#", live: "#" },
+  { title: "Myindici2.0", tech: ["Next.js", "D3.js"], image: projectAnalytics, github: "#", live: "#" },
+  { title: "Feed Me", tech: ["React Native", "MongoDB"], image: projectFood, github: "#", live: "#" },
+  { title: "Ufoneparts", tech: ["React", "Web3"], image: projectCrypto, github: "#", live: "#" },
+  { title: "IWantCustomGifts", tech: ["Next.js", "Supabase"], image: projectLearning, github: "#", live: "#" },
+  { title: "OCAnalytica", tech: ["React Native", "API"], image: projectWeather, github: "#", live: "#" },
+  { title: "VideoCalling ChatApp", tech: ["React", "Node.js"], image: projectMusic, github: "#", live: "#" },
+  { title: "Vivasta Logistics App", tech: ["React Native", "Firebase"], image: projectHealth, github: "#", live: "#" },
+  { title: "MDT Nursing App", tech: ["Next.js", "Stripe"], image: projectTravel, github: "#", live: "#" },
+  { title: "Indici Transcriber", tech: ["React", "MongoDB"], image: projectRealestate, github: "#", live: "#" },
+  { title: "Indici-Edu-Teacher", tech: ["React", "WebRTC"], image: projectVideo, github: "#", live: "#" },
+  { title: "Indici-Edu-Parent", tech: ["Next.js", "Web3"], image: projectNft, github: "#", live: "#" },
 ];
 
 const skills = [
@@ -161,7 +161,7 @@ const Index = () => {
                 </div>
 
                 {/* Contact Links */}
-                <div className="rounded-xl card-gradient border border-primary/20 p-3 mt-auto hover:border-primary/40 transition-all">
+                {/* <div className="rounded-xl card-gradient border border-primary/20 p-3 mt-auto hover:border-primary/40 transition-all">
                   <p className="text-[10px] text-primary font-medium mb-2">Let's Connect</p>
                   <div className="flex gap-2">
                     <a href="https://github.com" className="flex-1 p-2 rounded-lg bg-primary/10 border border-primary/20 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center group">
@@ -174,7 +174,7 @@ const Index = () => {
                       <Mail className="w-4 h-4" />
                     </a>
                   </div>
-                </div>
+                </div> */}
               </div>
             )}
           </div>

@@ -27,13 +27,13 @@ export const Header = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
+        {/* <nav className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <a key={item.label} href={item.href} className="nav-link font-medium text-sm">
               {item.label}
             </a>
           ))}
-        </nav>
+        </nav> */}
 
         {/* Social Links & Theme Toggle - Desktop */}
         <div className="hidden md:flex items-center gap-3">
