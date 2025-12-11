@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Github, Linkedin, Mail, ExternalLink, Layers, Smartphone, Server, Database, Sparkles, Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
-import projectEcommerce from "@/assets/project-ecommerce.jpg";
+import projectEcommerce from "@/assets/Myindiciportal.jpg";
 import projectFitness from "@/assets/Healthline.jpg";
 import projectChat from "@/assets/innovacare.jpg";
 import projectTask from "@/assets/Profiix.png";
@@ -19,21 +19,20 @@ import projectVideo from "@/assets/project-video.jpg";
 import projectNft from "@/assets/edu.jpg";
 
 const projects = [
-  { title: "My indici Portal", tech: ["Next.js", "Supabase"], image: projectEcommerce, github: "#", live: "#" },
-  { title: "Healthline NZ", tech: ["React Native", "Firebase"], image: projectFitness, github: "#", live: "#" },
-  { title: "Innovacare", tech: ["React", "Socket.io"], image: projectChat, github: "#", live: "#" },
-  { title: "Profiix Southchase", tech: ["React", "Node.js"], image: projectTask, github: "#", live: "#" },
-  { title: "Myindici2.0", tech: ["Next.js", "D3.js"], image: projectAnalytics, github: "#", live: "#" },
-  { title: "Feed Me", tech: ["React Native", "MongoDB"], image: projectFood, github: "#", live: "#" },
-  { title: "Ufoneparts", tech: ["React", "Web3"], image: projectCrypto, github: "#", live: "#" },
-  { title: "IWantCustomGifts", tech: ["Next.js", "Supabase"], image: projectLearning, github: "#", live: "#" },
-  { title: "OCAnalytica", tech: ["React Native", "API"], image: projectWeather, github: "#", live: "#" },
-  { title: "VideoCalling ChatApp", tech: ["React", "Node.js"], image: projectMusic, github: "#", live: "#" },
-  { title: "Vivasta Logistics App", tech: ["React Native", "Firebase"], image: projectHealth, github: "#", live: "#" },
-  { title: "MDT Nursing App", tech: ["Next.js", "Stripe"], image: projectTravel, github: "#", live: "#" },
-  { title: "Indici Transcriber", tech: ["React", "MongoDB"], image: projectRealestate, github: "#", live: "#" },
-  { title: "Indici-Edu-Teacher", tech: ["React", "WebRTC"], image: projectVideo, github: "#", live: "#" },
-  { title: "Indici-Edu-Parent", tech: ["Next.js", "Web3"], image: projectNft, github: "#", live: "#" },
+  { title: "Myindici Plus", tech: ["Next.js", "Supabase"], image: projectEcommerce,  live: "#" },
+  { title: "Healthline NZ", tech: ["React Native", "Firebase"], image: projectFitness,  live: "#" },
+  { title: "Innovacare", tech: ["React", "Socket.io"], image: projectChat,  live: "#" },
+  { title: "Profiix Southchase", tech: ["React", "Node.js"], image: projectTask,  live: "#" },
+  { title: "Myindici2.0", tech: ["Next.js", "D3.js"], image: projectAnalytics,  live: "#" },
+  { title: "Feed Me", tech: ["React Native", "MongoDB"], image: projectFood, live: "#" },
+  { title: "Ufoneparts", tech: ["React", "Web3"], image: projectCrypto, live: "#" },
+  { title: "IWantCustomGifts", tech: ["Next.js", "Supabase"], image: projectLearning, live: "#" },
+  { title: "OCAnalytica", tech: ["React Native", "API"], image: projectWeather,  live: "#" },
+  { title: "VideoCalling ChatApp", tech: ["React", "Node.js"], image: projectHealth, live: "#" },
+  { title: "Vivasta Logistics App", tech: ["React Native", "Firebase"], image: projectHealth,  live: "#" },
+  { title: "MDT Nursing App", tech: ["Next.js", "Stripe"], image: projectTravel, live: "#" },
+  { title: "Indici Transcriber", tech: ["React", "MongoDB"], image: projectRealestate,  live: "#" },
+  { title: "Indici-Edu-Parent", tech: ["Next.js", "Web3"], image: projectNft,  live: "#" },
 ];
 
 const skills = [
@@ -122,15 +121,15 @@ const Index = () => {
                     </p>
                     <div className="flex gap-6 pt-3 border-t border-border/50">
                       <div className="text-center">
-                        <span className="text-xl font-bold text-gradient">5+</span>
+                        <span className="text-xl font-bold text-gradient">4+</span>
                         <p className="text-[9px] text-muted-foreground mt-0.5">Years</p>
                       </div>
                       <div className="text-center">
-                        <span className="text-xl font-bold text-gradient">50+</span>
+                        <span className="text-xl font-bold text-gradient">30+</span>
                         <p className="text-[9px] text-muted-foreground mt-0.5">Projects</p>
                       </div>
                       <div className="text-center">
-                        <span className="text-xl font-bold text-gradient">30+</span>
+                        <span className="text-xl font-bold text-gradient">50+</span>
                         <p className="text-[9px] text-muted-foreground mt-0.5">Clients</p>
                       </div>
                     </div>
@@ -231,9 +230,9 @@ const Index = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-70" />
                         <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors" />
                         <div className="absolute bottom-1.5 right-1.5 flex gap-1 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                          <a href={project.github} className="p-1.5 bg-background/90 rounded-md hover:bg-primary hover:text-primary-foreground transition-all">
+                          {/* <a href={project.github} className="p-1.5 bg-background/90 rounded-md hover:bg-primary hover:text-primary-foreground transition-all">
                             <Github className="w-3 h-3" />
-                          </a>
+                          </a> */}
                           <a href={project.live} className="p-1.5 bg-background/90 rounded-md hover:bg-primary hover:text-primary-foreground transition-all">
                             <ExternalLink className="w-3 h-3" />
                           </a>
