@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Github, Linkedin, Mail, ExternalLink, Layers, Smartphone, Server, Database, Sparkles, Maximize2, Minimize2, ChevronLeft, ChevronRight, Code2, Zap, Star } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Layers, Smartphone, Server, Database, Sparkles, Maximize2, Minimize2, ChevronLeft, ChevronRight, Code2, Zap, Star, ArrowUpRight, Terminal, Rocket } from "lucide-react";
 import projectEcommerce from "@/assets/Myindiciportal.jpg";
 import projectFitness from "@/assets/Healthline.jpg";
 import projectChat from "@/assets/innovacare.jpg";
@@ -20,27 +20,27 @@ import projectVideo from "@/assets/project-video.jpg";
 import projectNft from "@/assets/edu.jpg";
 
 const projects = [
-  { title: "Myindici Plus", tech: ["Next.js", "Supabase"], image: projectEcommerce, live: "#" },
-  { title: "Healthline NZ", tech: ["React Native", "Firebase"], image: projectFitness, live: "#" },
-  { title: "Innovacare", tech: ["React", "Socket.io"], image: projectChat, live: "#" },
-  { title: "Profiix Southchase", tech: ["React", "Node.js"], image: projectTask, live: "#" },
-  { title: "Myindici2.0", tech: ["Next.js", "D3.js"], image: projectAnalytics, live: "#" },
-  { title: "Feed Me", tech: ["React Native", "MongoDB"], image: projectFood, live: "#" },
-  { title: "Ufoneparts", tech: ["React", "Web3"], image: projectCrypto, live: "#" },
-  { title: "IWantCustomGifts", tech: ["Next.js", "Supabase"], image: projectLearning, live: "#" },
-  { title: "OCAnalytica", tech: ["React Native", "API"], image: projectWeather, live: "#" },
-  { title: "VideoCalling ChatApp", tech: ["React", "Node.js"], image: projectHealth, live: "#" },
-  { title: "Vivasta Logistics App", tech: ["React Native", "Firebase"], image: projectHealth, live: "#" },
-  { title: "MDT Nursing App", tech: ["Next.js", "Stripe"], image: projectTravel, live: "#" },
-  { title: "Indici Transcriber", tech: ["React", "MongoDB"], image: projectRealestate, live: "#" },
-  { title: "Indici-Edu-Parent", tech: ["Next.js", "Web3"], image: projectNft, live: "#" },
+  { title: "Myindici Plus", tech: ["Next.js", "Supabase"], image: projectEcommerce, live: "#", category: "Healthcare" },
+  { title: "Healthline NZ", tech: ["React Native", "Firebase"], image: projectFitness, live: "#", category: "Health" },
+  { title: "Innovacare", tech: ["React", "Socket.io"], image: projectChat, live: "#", category: "Medical" },
+  { title: "Profiix Southchase", tech: ["React", "Node.js"], image: projectTask, live: "#", category: "Business" },
+  { title: "Myindici2.0", tech: ["Next.js", "D3.js"], image: projectAnalytics, live: "#", category: "Analytics" },
+  { title: "Feed Me", tech: ["React Native", "MongoDB"], image: projectFood, live: "#", category: "Food" },
+  { title: "Ufoneparts", tech: ["React", "Web3"], image: projectCrypto, live: "#", category: "E-commerce" },
+  { title: "IWantCustomGifts", tech: ["Next.js", "Supabase"], image: projectLearning, live: "#", category: "E-commerce" },
+  { title: "OCAnalytica", tech: ["React Native", "API"], image: projectWeather, live: "#", category: "Analytics" },
+  { title: "VideoCalling ChatApp", tech: ["React", "Node.js"], image: projectHealth, live: "#", category: "Communication" },
+  { title: "Vivasta Logistics App", tech: ["React Native", "Firebase"], image: projectHealth, live: "#", category: "Logistics" },
+  { title: "MDT Nursing App", tech: ["Next.js", "Stripe"], image: projectTravel, live: "#", category: "Healthcare" },
+  { title: "Indici Transcriber", tech: ["React", "MongoDB"], image: projectRealestate, live: "#", category: "AI" },
+  { title: "Indici-Edu-Parent", tech: ["Next.js", "Web3"], image: projectNft, live: "#", category: "Education" },
 ];
 
 const skills = [
-  { icon: Layers, label: "Frontend", items: "React • Next.js • TypeScript", color: "from-blue-500 to-cyan-400" },
-  { icon: Smartphone, label: "Mobile", items: "React Native • Expo", color: "from-purple-500 to-pink-400" },
-  { icon: Server, label: "Backend", items: "Node.js • Express", color: "from-orange-500 to-amber-400" },
-  { icon: Database, label: "Database", items: "Supabase • Firebase • MongoDB", color: "from-emerald-500 to-teal-400" },
+  { icon: Layers, label: "Frontend", items: "React • Next.js • TypeScript", color: "from-blue-500 to-indigo-500", highlight: "hsl(230 80% 55%)" },
+  { icon: Smartphone, label: "Mobile", items: "React Native • Expo", color: "from-rose-500 to-pink-500", highlight: "hsl(340 75% 55%)" },
+  { icon: Server, label: "Backend", items: "Node.js • Express", color: "from-amber-500 to-orange-500", highlight: "hsl(30 90% 55%)" },
+  { icon: Database, label: "Database", items: "Supabase • Firebase • MongoDB", color: "from-emerald-500 to-teal-500", highlight: "hsl(160 70% 45%)" },
 ];
 
 const containerVariants = {
@@ -48,31 +48,33 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.1,
+      staggerChildren: 0.06,
+      delayChildren: 0.08,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  hidden: { opacity: 0, y: 30, scale: 0.92, filter: "blur(4px)" },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
+    filter: "blur(0px)",
     transition: {
       type: "spring" as const,
-      stiffness: 100,
-      damping: 15,
+      stiffness: 120,
+      damping: 18,
     },
   },
 };
 
 const slideVariants = {
-  hidden: { opacity: 0, x: -30 },
+  hidden: { opacity: 0, x: -40, scale: 0.95 },
   visible: {
     opacity: 1,
     x: 0,
+    scale: 1,
     transition: {
       type: "spring" as const,
       stiffness: 100,
@@ -81,8 +83,9 @@ const slideVariants = {
   },
   exit: {
     opacity: 0,
-    x: -30,
-    transition: { duration: 0.2 },
+    x: -40,
+    scale: 0.95,
+    transition: { duration: 0.25 },
   },
 };
 
@@ -90,6 +93,13 @@ const Index = () => {
   const [projectsFullscreen, setProjectsFullscreen] = useState(false);
   const [profileCollapsed, setProfileCollapsed] = useState(false);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  const cursorX = useMotionValue(0);
+  const cursorY = useMotionValue(0);
+  const springConfig = { damping: 25, stiffness: 150 };
+  const cursorXSpring = useSpring(cursorX, springConfig);
+  const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -102,78 +112,126 @@ const Index = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [cursorX, cursorY]);
+
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-background">
+    <div className="flex flex-col h-screen overflow-hidden bg-background perspective-1000">
       <Header />
 
-      <main className="flex-1 pt-14 pb-10 px-3 overflow-hidden relative">
-        {/* Animated mesh background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none mesh-gradient" />
+      {/* Custom cursor glow effect */}
+      <motion.div
+        className="fixed w-80 h-80 pointer-events-none z-0 opacity-30"
+        style={{
+          x: cursorXSpring,
+          y: cursorYSpring,
+          translateX: "-50%",
+          translateY: "-50%",
+          background: "radial-gradient(circle, hsl(var(--primary) / 0.15) 0%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
+
+      <main className="flex-1 pt-14 pb-10 px-4 overflow-hidden relative">
+        {/* Enhanced animated mesh background */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 mesh-gradient" />
+          <div className="absolute inset-0 hero-gradient opacity-60" />
+          
+          {/* Animated grid lines */}
+          <svg className="absolute inset-0 w-full h-full opacity-[0.03]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+          </svg>
+        </div>
         
-        {/* Floating orbs */}
+        {/* Floating orbs with enhanced animations */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             animate={{
-              y: [0, -40, 0],
-              x: [0, 20, 0],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="floating-orb w-96 h-96 bg-primary/20 top-10 -left-20"
-          />
-          <motion.div
-            animate={{
-              y: [0, 30, 0],
-              x: [0, -30, 0],
+              y: [0, -60, 0],
+              x: [0, 40, 0],
               scale: [1, 1.15, 1],
+              rotate: [0, 180, 360],
             }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="floating-orb w-[500px] h-[500px] bg-accent/15 bottom-0 -right-40"
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+            className="floating-orb w-[500px] h-[500px] bg-primary/15 -top-32 -left-32"
           />
           <motion.div
             animate={{
-              y: [0, -20, 0],
+              y: [0, 50, 0],
+              x: [0, -50, 0],
               scale: [1, 1.2, 1],
             }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            className="floating-orb w-64 h-64 bg-primary/10 top-1/3 right-1/4"
+            transition={{ duration: 25, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+            className="floating-orb w-[600px] h-[600px] bg-accent/10 -bottom-48 -right-48"
+          />
+          <motion.div
+            animate={{
+              y: [0, -30, 0],
+              scale: [1, 1.3, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+            className="floating-orb w-80 h-80 bg-primary/8 top-1/3 right-1/4"
           />
           
           {/* Decorative geometric shapes */}
           <motion.div
             animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="absolute top-20 right-20 w-40 h-40 border border-primary/20 rounded-3xl opacity-40"
+            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            className="absolute top-24 right-32 w-48 h-48 border border-primary/10 rounded-[3rem] opacity-30"
           />
           <motion.div
             animate={{ rotate: -360 }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-            className="absolute bottom-32 left-1/4 w-32 h-32 border border-accent/20 rounded-full opacity-30"
+            transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+            className="absolute bottom-40 left-1/4 w-36 h-36 border border-accent/15 rounded-full opacity-25"
+          />
+          <motion.div
+            animate={{ rotate: 360, scale: [1, 1.1, 1] }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+            className="absolute top-1/2 right-1/3 w-24 h-24 border border-primary/10 rotate-45 opacity-20"
           />
         </div>
 
-        <div className="h-full max-w-[1600px] mx-auto relative z-10">
+        <div className="h-full max-w-[1700px] mx-auto relative z-10 preserve-3d">
           {/* Profile Panel */}
           <AnimatePresence mode="wait">
             <motion.div
               key={profileCollapsed ? 'collapsed' : 'expanded'}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.3 }}
-              className={`absolute left-0 top-0 h-full z-20 transition-all duration-500 ease-out ${
-                profileCollapsed ? 'w-12' : projectsFullscreen ? 'w-0 opacity-0' : 'w-80'
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className={`absolute left-0 top-0 h-full z-20 transition-all duration-700 ease-out ${
+                profileCollapsed ? 'w-14' : projectsFullscreen ? 'w-0 opacity-0' : 'w-[340px]'
               }`}
             >
               {profileCollapsed ? (
                 <motion.button
-                  whileHover={{ scale: 1.02, x: 4 }}
+                  whileHover={{ scale: 1.02, x: 6 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setProfileCollapsed(false)}
-                  className="h-full w-12 flex flex-col items-center justify-center gap-2 glass-effect rounded-2xl hover:border-primary/50 transition-all group cursor-pointer"
+                  className="h-full w-14 flex flex-col items-center justify-center gap-3 glass-effect-strong rounded-3xl hover:border-primary/40 transition-all group cursor-pointer premium-shadow"
                 >
-                  <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <span className="text-[10px] font-mono text-muted-foreground writing-mode-vertical rotate-180" style={{ writingMode: 'vertical-rl' }}>
+                  <motion.div
+                    animate={{ x: [0, 4, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  >
+                    <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </motion.div>
+                  <span className="text-[9px] font-mono text-muted-foreground writing-mode-vertical rotate-180 tracking-widest uppercase" style={{ writingMode: 'vertical-rl' }}>
                     Profile
                   </span>
                 </motion.button>
@@ -182,14 +240,14 @@ const Index = () => {
                   variants={containerVariants}
                   initial="hidden"
                   animate="visible"
-                  className="h-full flex flex-col gap-4 pr-4"
+                  className="h-full flex flex-col gap-5 pr-5"
                 >
                   {/* Collapse button */}
                   <motion.button
-                    whileHover={{ scale: 1.1 }}
+                    whileHover={{ scale: 1.15, rotate: 180 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={() => setProfileCollapsed(true)}
-                    className="absolute -right-1 top-4 z-10 p-2 rounded-full glass-effect hover:border-primary/50 hover:bg-primary/10 transition-all shadow-lg"
+                    className="absolute -right-0 top-5 z-10 p-2.5 rounded-2xl glass-effect-strong hover:border-primary/40 hover:bg-primary/10 transition-all premium-shadow"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </motion.button>
@@ -197,65 +255,84 @@ const Index = () => {
                   {/* Hero Card */}
                   <motion.div
                     variants={itemVariants}
-                    whileHover={{ scale: 1.01, y: -2 }}
-                    className="p-6 rounded-2xl glass-effect-strong relative overflow-hidden group border-glow"
+                    whileHover={{ scale: 1.01, y: -4 }}
+                    className="p-7 rounded-3xl glass-effect-strong relative overflow-hidden group border-glow premium-shadow"
                   >
                     {/* Animated gradient background */}
-                    <div className="absolute inset-0 opacity-30">
-                      <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-primary/30 to-transparent rounded-full blur-2xl animate-morph" />
-                      <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-accent/25 to-transparent rounded-full blur-xl animate-float" />
+                    <div className="absolute inset-0 opacity-40">
+                      <motion.div 
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 90, 0],
+                        }}
+                        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute -top-20 -right-20 w-60 h-60 bg-gradient-to-br from-primary/25 to-accent/15 rounded-full blur-3xl"
+                      />
+                      <motion.div 
+                        animate={{ 
+                          scale: [1.2, 1, 1.2],
+                          rotate: [0, -90, 0],
+                        }}
+                        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute -bottom-16 -left-16 w-48 h-48 bg-gradient-to-tr from-accent/20 to-primary/10 rounded-full blur-2xl"
+                      />
                     </div>
                     
                     <div className="relative z-10">
                       <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.3, type: "spring" }}
-                        className="flex items-center gap-2 mb-4"
+                        initial={{ scale: 0, rotate: -180 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ delay: 0.4, type: "spring", stiffness: 200 }}
+                        className="flex items-center gap-2.5 mb-5"
                       >
                         <div className="relative">
-                          <Sparkles className="w-5 h-5 text-primary" />
+                          <Rocket className="w-5 h-5 text-primary" />
                           <motion.div
-                            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0.8, 0.5] }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                            className="absolute inset-0 bg-primary/40 blur-md rounded-full"
+                            animate={{ scale: [1, 1.8, 1], opacity: [0.4, 0.7, 0.4] }}
+                            transition={{ duration: 2.5, repeat: Infinity }}
+                            className="absolute inset-0 bg-primary/50 blur-lg rounded-full"
                           />
                         </div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-primary bg-primary/15 px-3 py-1.5 rounded-full border border-primary/30 backdrop-blur-sm">
-                          Available for Hire
+                        <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary bg-primary/10 px-4 py-2 rounded-full border border-primary/25 backdrop-blur-sm font-mono">
+                          Open to Work
                         </span>
                       </motion.div>
                       
-                      <h1 className="text-3xl font-display font-bold mb-3">
-                        <span className="text-gradient-animated">Full Stack</span>
-                        <br />
+                      <h1 className="text-4xl font-display font-bold mb-4 leading-[1.1]">
+                        <motion.span 
+                          className="text-gradient-animated block"
+                          animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                          transition={{ duration: 6, repeat: Infinity }}
+                        >
+                          Full Stack
+                        </motion.span>
                         <span className="text-foreground">Developer</span>
                       </h1>
                       
-                      <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                        Building modern web & mobile applications with cutting-edge technologies
+                      <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                        Crafting exceptional digital experiences with modern technologies & clean code
                       </p>
                       
-                      <div className="flex gap-6 pt-4 border-t border-border/50">
+                      <div className="flex gap-8 pt-5 border-t border-border/40">
                         {[
-                          { value: "4+", label: "Years" },
+                          { value: "4+", label: "Years Exp" },
                           { value: "30+", label: "Projects" },
                           { value: "50+", label: "Clients" },
                         ].map((stat, idx) => (
                           <motion.div
                             key={stat.label}
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5 + idx * 0.1 }}
+                            transition={{ delay: 0.6 + idx * 0.12 }}
                             className="text-center group/stat"
                           >
                             <motion.span
-                              whileHover={{ scale: 1.1 }}
-                              className="text-2xl font-bold text-gradient block"
+                              whileHover={{ scale: 1.15 }}
+                              className="text-3xl font-display font-bold text-gradient block"
                             >
                               {stat.value}
                             </motion.span>
-                            <p className="text-[10px] text-muted-foreground mt-1 group-hover/stat:text-primary transition-colors">
+                            <p className="text-[9px] text-muted-foreground mt-1.5 group-hover/stat:text-primary transition-colors font-mono uppercase tracking-wider">
                               {stat.label}
                             </p>
                           </motion.div>
@@ -267,69 +344,81 @@ const Index = () => {
                   {/* Skills Section */}
                   <motion.div
                     variants={itemVariants}
-                    className="rounded-2xl glass-effect-strong overflow-hidden border-glow"
+                    className="rounded-3xl glass-effect-strong overflow-hidden border-glow premium-shadow flex-1"
                   >
-                    <div className="p-4 border-b border-border/50 flex items-center gap-2">
-                      <Code2 className="w-4 h-4 text-primary" />
-                      <span className="text-sm font-semibold text-primary font-display">Tech Stack</span>
+                    <div className="p-5 border-b border-border/40 flex items-center gap-3">
+                      <motion.div
+                        animate={{ rotate: [0, 10, -10, 0] }}
+                        transition={{ duration: 4, repeat: Infinity }}
+                      >
+                        <Terminal className="w-5 h-5 text-primary" />
+                      </motion.div>
+                      <span className="text-sm font-bold text-foreground font-display tracking-tight">Tech Stack</span>
                     </div>
                     <motion.div
                       variants={containerVariants}
-                      className="grid grid-cols-2 gap-3 p-4"
+                      className="grid grid-cols-2 gap-4 p-5"
                     >
                       {skills.map((skill, idx) => (
                         <motion.div
                           key={skill.label}
                           variants={itemVariants}
-                          whileHover={{ scale: 1.05, y: -4 }}
-                          className="skill-card p-4 group cursor-pointer"
+                          whileHover={{ scale: 1.05, y: -6, rotateX: 5 }}
+                          className="skill-card p-5 group cursor-pointer preserve-3d"
                         >
                           <motion.div
-                            whileHover={{ rotate: [0, -10, 10, 0] }}
-                            transition={{ duration: 0.4 }}
-                            className="relative mb-3"
+                            whileHover={{ rotate: [0, -15, 15, 0], scale: 1.1 }}
+                            transition={{ duration: 0.5 }}
+                            className="relative mb-4"
                           >
-                            <div className={`absolute inset-0 bg-gradient-to-br ${skill.color} blur-xl opacity-0 group-hover:opacity-40 transition-opacity`} />
-                            <skill.icon className="w-6 h-6 text-primary relative z-10" />
+                            <div className={`absolute inset-0 bg-gradient-to-br ${skill.color} blur-2xl opacity-0 group-hover:opacity-50 transition-all duration-500`} />
+                            <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${skill.color} flex items-center justify-center relative z-10 shadow-lg`}>
+                              <skill.icon className="w-5 h-5 text-white" />
+                            </div>
                           </motion.div>
-                          <h3 className="text-xs font-semibold mb-1 font-display">{skill.label}</h3>
-                          <p className="text-[10px] text-muted-foreground font-mono leading-relaxed">{skill.items}</p>
+                          <h3 className="text-sm font-bold mb-1.5 font-display">{skill.label}</h3>
+                          <p className="text-[10px] text-muted-foreground font-mono leading-relaxed tracking-wide">{skill.items}</p>
                         </motion.div>
                       ))}
                     </motion.div>
                   </motion.div>
 
-                  {/* Quick Stats */}
+                  {/* Quick Actions */}
                   <motion.div
                     variants={itemVariants}
-                    className="rounded-2xl glass-effect p-4 mt-auto flex items-center justify-between"
+                    className="rounded-3xl glass-effect-strong p-5 flex items-center justify-between premium-shadow"
                   >
-                    <div className="flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-primary" />
-                      <span className="text-xs text-muted-foreground">Quick actions</span>
+                    <div className="flex items-center gap-3">
+                      <motion.div
+                        animate={{ scale: [1, 1.2, 1] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                      >
+                        <Zap className="w-5 h-5 text-primary" />
+                      </motion.div>
+                      <span className="text-xs text-muted-foreground font-medium">Connect</span>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex gap-2.5">
                       <motion.a
-                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        whileHover={{ scale: 1.15, rotate: 8, y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         href="https://github.com"
-                        className="p-2 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-all"
+                        className="p-2.5 rounded-2xl bg-foreground/5 border border-border/50 hover:bg-primary/15 hover:border-primary/30 transition-all hover:shadow-lg"
                       >
-                        <Github className="w-4 h-4 text-primary" />
+                        <Github className="w-4 h-4 text-foreground/70 group-hover:text-primary" />
                       </motion.a>
                       <motion.a
-                        whileHover={{ scale: 1.1, rotate: -5 }}
+                        whileHover={{ scale: 1.15, rotate: -8, y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         href="https://linkedin.com"
-                        className="p-2 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-all"
+                        className="p-2.5 rounded-2xl bg-foreground/5 border border-border/50 hover:bg-primary/15 hover:border-primary/30 transition-all hover:shadow-lg"
                       >
-                        <Linkedin className="w-4 h-4 text-primary" />
+                        <Linkedin className="w-4 h-4 text-foreground/70" />
                       </motion.a>
                       <motion.a
-                        whileHover={{ scale: 1.1 }}
+                        whileHover={{ scale: 1.15, y: -2 }}
                         whileTap={{ scale: 0.9 }}
                         href="mailto:hello@dev.com"
-                        className="p-2 rounded-xl bg-primary text-primary-foreground hover:shadow-lg transition-all"
+                        className="p-2.5 rounded-2xl bg-gradient-to-r from-primary to-accent text-primary-foreground hover:shadow-lg hover:shadow-primary/25 transition-all"
                       >
                         <Mail className="w-4 h-4" />
                       </motion.a>
@@ -343,47 +432,48 @@ const Index = () => {
           {/* Projects Section */}
           <motion.div
             layout
-            className={`h-full transition-all duration-500 ease-out ${
+            className={`h-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               projectsFullscreen
                 ? 'ml-0'
                 : profileCollapsed
-                  ? 'ml-16'
-                  : 'ml-[21rem]'
+                  ? 'ml-20'
+                  : 'ml-[360px]'
             }`}
           >
             <motion.div
               layout
-              className="rounded-2xl glass-effect-strong flex flex-col h-full overflow-hidden border-glow"
+              className="rounded-3xl glass-effect-strong flex flex-col h-full overflow-hidden border-glow premium-shadow"
             >
-              <div className="flex items-center justify-between p-4 border-b border-border/50">
+              <div className="flex items-center justify-between p-5 border-b border-border/40">
                 <div className="flex items-center gap-4">
                   <motion.div
-                    animate={{ rotate: [0, 360] }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
                     className="relative"
                   >
-                    <Star className="w-5 h-5 text-primary" />
+                    <Star className="w-5 h-5 text-primary fill-primary/20" />
                   </motion.div>
-                  <span className="text-base font-semibold text-primary font-display">Featured Projects</span>
+                  <span className="text-lg font-bold text-foreground font-display tracking-tight">Featured Work</span>
                   <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="text-xs font-mono text-primary-foreground bg-gradient-to-r from-primary to-accent px-3 py-1 rounded-full shadow-lg"
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", stiffness: 200 }}
+                    className="text-[10px] font-mono font-bold text-primary-foreground bg-gradient-to-r from-primary via-accent to-primary px-4 py-1.5 rounded-full shadow-lg"
                   >
-                    {projects.length}
+                    {projects.length} Projects
                   </motion.span>
                 </div>
                 <motion.button
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.1, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setProjectsFullscreen(!projectsFullscreen)}
-                  className="p-2.5 rounded-xl glass-effect hover:bg-primary/10 transition-colors group"
+                  className="p-3 rounded-2xl glass-effect hover:bg-primary/10 transition-all group"
                   title={projectsFullscreen ? "Exit fullscreen" : "Fullscreen"}
                 >
                   {projectsFullscreen ? (
-                    <Minimize2 className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+                    <Minimize2 className="w-4 h-4 text-primary" />
                   ) : (
-                    <Maximize2 className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+                    <Maximize2 className="w-4 h-4 text-primary" />
                   )}
                 </motion.button>
               </div>
