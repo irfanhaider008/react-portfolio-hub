@@ -210,11 +210,11 @@ const Index = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={profileCollapsed ? 'collapsed' : 'expanded'}
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className={`absolute left-0 top-0 h-full z-20 transition-all duration-700 ease-out ${
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className={`absolute left-0 top-0 h-full z-20 transition-all duration-200 ease-out ${
                 profileCollapsed ? 'w-14' : projectsFullscreen ? 'w-0 opacity-0 pointer-events-none' : 'w-[330px]'
               }`}
             >
@@ -428,7 +428,8 @@ const Index = () => {
           {/* Projects Section */}
           <motion.div
             layout
-            className={`h-full transition-all duration-500 ease-out ${
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className={`h-full transition-all duration-200 ease-out ${
               projectsFullscreen
                 ? 'absolute inset-0'
                 : profileCollapsed
