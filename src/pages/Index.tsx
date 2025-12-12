@@ -215,7 +215,7 @@ const Index = () => {
               exit={{ opacity: 0, x: -30 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className={`absolute left-0 top-0 h-full z-20 transition-all duration-700 ease-out ${
-                profileCollapsed ? 'w-14' : projectsFullscreen ? 'w-0 opacity-0' : 'w-[340px]'
+                profileCollapsed ? 'w-14' : projectsFullscreen ? 'w-0 opacity-0 pointer-events-none' : 'w-[330px]'
               }`}
             >
               {profileCollapsed ? (
@@ -298,15 +298,11 @@ const Index = () => {
                         </span>
                       </motion.div>
                       
-                      <h1 className="text-4xl font-display font-bold mb-4 leading-[1.1]">
-                        <motion.span 
-                          className="text-gradient-animated block"
-                          animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                          transition={{ duration: 6, repeat: Infinity }}
-                        >
+                      <h1 className="text-3xl font-display font-bold mb-4 leading-[1.1]">
+                        <span className="text-primary block">
                           Full Stack
-                        </motion.span>
-                        <span className="text-foreground">Developer</span>
+                        </span>
+                        <span className="text-heading">Developer</span>
                       </h1>
                       
                       <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
@@ -327,12 +323,12 @@ const Index = () => {
                             className="text-center group/stat"
                           >
                             <motion.span
-                              whileHover={{ scale: 1.15 }}
-                              className="text-3xl font-display font-bold text-gradient block"
+                              whileHover={{ scale: 1.1 }}
+                              className="text-2xl font-display font-bold text-primary block"
                             >
                               {stat.value}
                             </motion.span>
-                            <p className="text-[9px] text-muted-foreground mt-1.5 group-hover/stat:text-primary transition-colors font-mono uppercase tracking-wider">
+                            <p className="text-[9px] text-muted-foreground mt-1 group-hover/stat:text-primary transition-colors font-mono uppercase tracking-wide">
                               {stat.label}
                             </p>
                           </motion.div>
@@ -346,14 +342,14 @@ const Index = () => {
                     variants={itemVariants}
                     className="rounded-3xl glass-effect-strong overflow-hidden border-glow premium-shadow flex-1"
                   >
-                    <div className="p-5 border-b border-border/40 flex items-center gap-3">
+                    <div className="p-4 border-b border-border/50 flex items-center gap-3">
                       <motion.div
                         animate={{ rotate: [0, 10, -10, 0] }}
                         transition={{ duration: 4, repeat: Infinity }}
                       >
                         <Terminal className="w-5 h-5 text-primary" />
                       </motion.div>
-                      <span className="text-sm font-bold text-foreground font-display tracking-tight">Tech Stack</span>
+                      <span className="text-sm font-bold text-heading font-display tracking-tight">Tech Stack</span>
                     </div>
                     <motion.div
                       variants={containerVariants}
@@ -376,8 +372,8 @@ const Index = () => {
                               <skill.icon className="w-5 h-5 text-white" />
                             </div>
                           </motion.div>
-                          <h3 className="text-sm font-bold mb-1.5 font-display">{skill.label}</h3>
-                          <p className="text-[10px] text-muted-foreground font-mono leading-relaxed tracking-wide">{skill.items}</p>
+                          <h3 className="text-sm font-bold mb-1 text-heading font-display">{skill.label}</h3>
+                          <p className="text-[10px] text-muted-foreground font-mono leading-relaxed">{skill.items}</p>
                         </motion.div>
                       ))}
                     </motion.div>
@@ -432,12 +428,12 @@ const Index = () => {
           {/* Projects Section */}
           <motion.div
             layout
-            className={`h-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`h-full transition-all duration-500 ease-out ${
               projectsFullscreen
-                ? 'ml-0'
+                ? 'absolute inset-0'
                 : profileCollapsed
-                  ? 'ml-20'
-                  : 'ml-[360px]'
+                  ? 'absolute left-16 right-0'
+                  : 'absolute left-[350px] right-0'
             }`}
           >
             <motion.div
@@ -445,15 +441,14 @@ const Index = () => {
               className="rounded-3xl glass-effect-strong flex flex-col h-full overflow-hidden border-glow premium-shadow"
             >
               <div className="flex items-center justify-between p-5 border-b border-border/40">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                    className="relative"
                   >
-                    <Star className="w-5 h-5 text-primary fill-primary/20" />
+                    <Star className="w-5 h-5 text-primary fill-primary/30" />
                   </motion.div>
-                  <span className="text-lg font-bold text-foreground font-display tracking-tight">Featured Work</span>
+                  <span className="text-base font-bold text-heading font-display">Featured Work</span>
                   <motion.span
                     initial={{ scale: 0, rotate: -180 }}
                     animate={{ scale: 1, rotate: 0 }}
@@ -544,7 +539,7 @@ const Index = () => {
                         </motion.div>
                       </div>
 
-                      <h3 className="text-sm font-semibold truncate group-hover:text-primary transition-colors font-display">
+                      <h3 className="text-sm font-semibold truncate text-heading group-hover:text-primary transition-colors font-display">
                         {project.title}
                       </h3>
                       
