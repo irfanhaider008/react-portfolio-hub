@@ -299,10 +299,10 @@ const Index = () => {
                       </motion.div>
                       
                       <h1 className="text-3xl font-display font-bold mb-4 leading-[1.1]">
-                        <span className="text-primary block">
+                        <span className="text-primary block name-glow">
                           Full Stack
                         </span>
-                        <span className="text-heading">Developer</span>
+                        <span className="text-heading name-glow">Developer</span>
                       </h1>
                       
                       <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
@@ -349,7 +349,7 @@ const Index = () => {
                       >
                         <Terminal className="w-5 h-5 text-primary" />
                       </motion.div>
-                      <span className="text-sm font-bold text-heading font-display tracking-tight">Tech Stack</span>
+                      <span className="text-sm font-bold text-heading font-display tracking-tight name-glow">Tech Stack</span>
                     </div>
                     <motion.div
                       variants={containerVariants}
@@ -372,7 +372,7 @@ const Index = () => {
                               <skill.icon className="w-5 h-5 text-white" />
                             </div>
                           </motion.div>
-                          <h3 className="text-sm font-bold mb-1 text-heading font-display">{skill.label}</h3>
+                          <h3 className="text-sm font-bold mb-1 text-heading font-display name-glow">{skill.label}</h3>
                           <p className="text-[10px] text-muted-foreground font-mono leading-relaxed">{skill.items}</p>
                         </motion.div>
                       ))}
@@ -449,7 +449,7 @@ const Index = () => {
                   >
                     <Star className="w-5 h-5 text-primary fill-primary/30" />
                   </motion.div>
-                  <span className="text-base font-bold text-heading font-display">Featured Work</span>
+                  <span className="text-base font-bold text-heading font-display name-glow">Featured Work</span>
                   <motion.span
                     initial={{ scale: 0, rotate: -180 }}
                     animate={{ scale: 1, rotate: 0 }}
@@ -540,7 +540,7 @@ const Index = () => {
                         </motion.div>
                       </div>
 
-                      <h3 className="text-sm font-semibold truncate text-heading group-hover:text-primary transition-colors font-display">
+                      <h3 className="text-sm font-semibold truncate text-heading font-display name-glow">
                         {project.title}
                       </h3>
                       
