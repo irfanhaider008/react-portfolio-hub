@@ -91,7 +91,7 @@ const slideVariants = {
 
 const Index = () => {
   const [projectsFullscreen, setProjectsFullscreen] = useState(false);
-  const [profileCollapsed, setProfileCollapsed] = useState(false);
+  const [profileCollapsed, setProfileCollapsed] = useState(true);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
@@ -255,8 +255,7 @@ const Index = () => {
                   {/* Hero Card */}
                   <motion.div
                     variants={itemVariants}
-                    whileHover={{ scale: 1.01, y: -4 }}
-                    className="p-7 rounded-3xl glass-effect-strong relative overflow-hidden group border-glow premium-shadow"
+                    className="p-7 rounded-3xl glass-effect-strong relative overflow-hidden border-glow premium-shadow"
                   >
                     {/* Animated gradient background */}
                     <div className="absolute inset-0 opacity-40">
@@ -340,7 +339,7 @@ const Index = () => {
                   {/* Skills Section */}
                   <motion.div
                     variants={itemVariants}
-                    className="rounded-3xl glass-effect-strong overflow-hidden border-glow premium-shadow flex-1"
+                    className="rounded-3xl glass-effect-strong overflow-hidden premium-shadow flex-1"
                   >
                     <div className="p-4 border-b border-border/50 flex items-center gap-3">
                       <motion.div
@@ -359,19 +358,13 @@ const Index = () => {
                         <motion.div
                           key={skill.label}
                           variants={itemVariants}
-                          whileHover={{ scale: 1.05, y: -6, rotateX: 5 }}
-                          className="skill-card p-5 group cursor-pointer preserve-3d"
+                          className="p-5 rounded-2xl bg-card border border-border"
                         >
-                          <motion.div
-                            whileHover={{ rotate: [0, -15, 15, 0], scale: 1.1 }}
-                            transition={{ duration: 0.5 }}
-                            className="relative mb-4"
-                          >
-                            <div className={`absolute inset-0 bg-gradient-to-br ${skill.color} blur-2xl opacity-0 group-hover:opacity-50 transition-all duration-500`} />
-                            <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${skill.color} flex items-center justify-center relative z-10 shadow-lg`}>
+                          <div className="relative mb-4">
+                            <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${skill.color} flex items-center justify-center shadow-lg`}>
                               <skill.icon className="w-5 h-5 text-white" />
                             </div>
-                          </motion.div>
+                          </div>
                           <h3 className="text-sm font-bold mb-1 text-heading font-display name-glow">{skill.label}</h3>
                           <p className="text-[10px] text-muted-foreground font-mono leading-relaxed">{skill.items}</p>
                         </motion.div>
@@ -489,55 +482,24 @@ const Index = () => {
                     <motion.div
                       key={project.title}
                       variants={itemVariants}
-                      whileHover={{ y: -8, scale: 1.02 }}
-                      onHoverStart={() => setHoveredProject(idx)}
-                      onHoverEnd={() => setHoveredProject(null)}
-                      className="project-card group p-4 cursor-pointer relative"
+                      className="p-4 rounded-3xl bg-card border border-border"
                     >
-                      {/* Hover glow effect */}
-                      <AnimatePresence>
-                        {hoveredProject === idx && (
-                          <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent rounded-2xl pointer-events-none"
-                          />
-                        )}
-                      </AnimatePresence>
-
                       <div className="relative overflow-hidden rounded-xl mb-3">
-                        <motion.img
+                        <img
                           src={project.image}
                           alt={project.title}
                           className="w-full h-24 object-cover"
-                          whileHover={{ scale: 1.15 }}
-                          transition={{ duration: 0.5 }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-60" />
                         
-                        {/* Shine overlay on hover */}
-                        <motion.div
-                          initial={{ x: '-100%' }}
-                          whileHover={{ x: '100%' }}
-                          transition={{ duration: 0.6 }}
-                          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none"
-                        />
-                        
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          whileHover={{ opacity: 1, y: 0 }}
-                          className="absolute bottom-2 right-2 flex gap-1.5"
-                        >
-                          <motion.a
-                            whileHover={{ scale: 1.2 }}
-                            whileTap={{ scale: 0.9 }}
+                        <div className="absolute bottom-2 right-2 flex gap-1.5">
+                          <a
                             href={project.live}
-                            className="p-2 bg-background/95 backdrop-blur-sm rounded-lg hover:bg-primary hover:text-primary-foreground transition-all shadow-lg"
+                            className="p-2 bg-background/95 backdrop-blur-sm rounded-lg shadow-lg"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
-                          </motion.a>
-                        </motion.div>
+                          </a>
+                        </div>
                       </div>
 
                       <h3 className="text-sm font-semibold truncate text-heading font-display name-glow">
@@ -545,16 +507,13 @@ const Index = () => {
                       </h3>
                       
                       <div className="flex flex-wrap gap-1.5 mt-2">
-                        {project.tech.map((t, techIdx) => (
-                          <motion.span
+                        {project.tech.map((t) => (
+                          <span
                             key={t}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: idx * 0.05 + techIdx * 0.05 }}
-                            className="text-[9px] font-mono text-primary bg-primary/10 px-2 py-1 rounded-md border border-primary/20 hover:bg-primary/20 transition-colors"
+                            className="text-[9px] font-mono text-primary bg-primary/10 px-2 py-1 rounded-md border border-primary/20"
                           >
                             {t}
-                          </motion.span>
+                          </span>
                         ))}
                       </div>
                     </motion.div>
